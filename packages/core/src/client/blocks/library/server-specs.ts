@@ -82,6 +82,21 @@ import {
   annotatedCodeMdx,
   type AnnotatedCodeData,
 } from "./annotated-code.config.js";
+import {
+  riskGateSchema,
+  riskGateMdx,
+  type RiskGateData,
+} from "./risk-gate.config.js";
+import {
+  backtestMetricsSchema,
+  backtestMetricsMdx,
+  type BacktestMetricsData,
+} from "./backtest-metrics.config.js";
+import {
+  positionSnapshotSchema,
+  positionSnapshotMdx,
+  type PositionSnapshotData,
+} from "./position-snapshot.config.js";
 
 /** Render-only stub for server / agent registries (never invoked off-browser). */
 const ServerReadStub = () => null;
@@ -303,6 +318,36 @@ export const libraryBlockConfigs: BlockSpec<any>[] = [
     label: "Annotated code",
     description:
       "A line-numbered code walkthrough whose line ranges carry anchored explanatory notes.",
+  }),
+  defineBlock<RiskGateData>({
+    type: "risk-gate",
+    schema: riskGateSchema,
+    mdx: riskGateMdx,
+    Read: ServerReadStub,
+    placement: ["block"],
+    label: "Risk gate",
+    description:
+      "A quant trading order-sizing gate that renders the fixed Kelly → circuit-breaker → execute control sequence and computes the pass/blocked verdict from the data (non-positive Kelly or a tripped breaker blocks; Kelly never overrides the breaker).",
+  }),
+  defineBlock<BacktestMetricsData>({
+    type: "backtest-metrics",
+    schema: backtestMetricsSchema,
+    mdx: backtestMetricsMdx,
+    Read: ServerReadStub,
+    placement: ["block"],
+    label: "Backtest metrics",
+    description:
+      "A scannable card row of strategy performance metrics (Sharpe / DSR / PSR / drawdown) with explicit per-metric pass/fail gates and an in-sample / out-of-sample tier label, for honest backtest reporting.",
+  }),
+  defineBlock<PositionSnapshotData>({
+    type: "position-snapshot",
+    schema: positionSnapshotSchema,
+    mdx: positionSnapshotMdx,
+    Read: ServerReadStub,
+    placement: ["block"],
+    label: "Position snapshot",
+    description:
+      "A live exchange equity + open-position card that shows a 'live-fetch required' warning when the equity figure is null or has no fetch timestamp, enforcing that capital numbers are live-verified rather than stated from memory.",
   }),
 ];
 

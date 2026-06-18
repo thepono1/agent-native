@@ -14,6 +14,12 @@ import { questionFormBlock, visualQuestionsBlock } from "./question-form.js";
 import { diagramBlock } from "./diagram.js";
 import { wireframeBlock } from "./wireframe.js";
 
+// quant_v4 trading blocks: each pairs its React-free config with a React `Read`
+// and the auto-generated schema editor (scalar/JSON fields, `editSurface: panel`).
+import { riskGateBlock } from "./risk-gate.js";
+import { backtestMetricsBlock } from "./backtest-metrics.js";
+import { positionSnapshotBlock } from "./position-snapshot.js";
+
 // Dev-doc blocks: React-free schema + MDX config paired with the shared React
 // Read/Edit renderers. Composed into full specs below with canonical metadata.
 import {
@@ -275,6 +281,9 @@ export const libraryBlockSpecs: BlockSpec<any>[] = [
   diagramBlock,
   wireframeBlock,
   ...devDocBlockSpecs,
+  riskGateBlock,
+  backtestMetricsBlock,
+  positionSnapshotBlock,
 ];
 
 /**
